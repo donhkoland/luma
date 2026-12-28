@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 SKIP = {'.git', 'node_modules', '.venv', 'venv', '__pycache__', 'artifacts', 'test-results', 'playwright-report'}
 PRIVATE_DIRS = {"release", "dist", "backups"}
-REVIEWED_BINARIES = {"build/icon.png", "build/icon.ico", "src/app/static/icon.png", "src/app/static/icon-192.png", "docs/images/develop.png", "docs/images/grid.png"}
+REVIEWED_BINARIES = {"build/icon.png", "build/icon.ico", "src/app/static/icon.png", "src/app/static/icon-192.png", "docs/images/develop.png", "docs/images/grid.png", "docs/images/remote.png", "docs/images/phone.png", "docs/images/tablet.png"}
 PRIVATE_NAMES = {'.env', 'config.json', 'local.key', 'runtime.json', '.site-mirror-state.json', 'download-report.json'}
 PRIVATE_SUFFIXES = {".xmp", ".lrtemplate", ".cube", ".3dl", ".dcp", ".jpg", ".jpeg", ".cr2", ".lumatake", '.p12', '.pfx', '.pem', '.key', '.pass', '.sqlite', '.sqlite3', '.db', '.lnk', '.log', '.pyc', '.psd', '.psb'}
 RULES = {

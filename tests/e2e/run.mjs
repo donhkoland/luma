@@ -193,7 +193,7 @@ const parts = {
       const dir = join(T, `pad-${kind}`), data = join(T, `pad-${kind}-data`); await makeFolder(dir, 6); const before = print(dir), l = await launch({ data, folder: dir, exe, env: { LUMA_PAD_HOST: '127.0.0.1' } }); let b;
       try {
         await idle(l); await l.until(`window.__luma.get().presets.length>0&&!window.__luma.get().presetScan`, 60000); assert.equal(await l.state((s) => s.pad.on), false, 'off by default');
-        await l.press('button[aria-label=iPad]'); await l.press('.chk', 'Let paired iPads connect'); await l.until(`!!window.__luma.get().pad?.code`); const { urls: [url], code } = await l.state((s) => s.pad);
+        await l.press('button[aria-label="LUMA Remote"]'); await l.press('.chk', 'Let paired devices connect'); await l.until(`!!window.__luma.get().pad?.code`); const { urls: [url], code } = await l.state((s) => s.pad);
         b = await pw[kind].launch(kind === 'chromium' ? { args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] } : {}); const c = await b.newContext({ viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }), g = await c.newPage(), errors = [], calls = []; g.setDefaultTimeout(10000); g.on('pageerror', (e) => errors.push(e.message)); c.on('request', (r) => calls.push(r.url()));
         const st = (f) => g.evaluate(`(${f})(window.__luma.get())`), until = async (f, what = f, side = g) => { for (let i = 0; i < 160; i++) { if (await (side === g ? st(f) : l.state(f)).catch(() => false)) return; await sleep(60); } throw new Error(`${kind} timed out: ${what} ${JSON.stringify(errors)}`); };
         await g.goto(`${url}/?test#${code}`); await g.waitForSelector('.cell', { timeout: 15000 }); await g.goto(`${url}/?test`); await g.waitForSelector('.cell'); await l.key('Escape'); await until('(s)=>s.presets.length>100'); assert.ok(!(await g.evaluate(() => document.cookie)), 'the key is out of reach of the page');
@@ -221,17 +221,35 @@ const parts = {
         await g.tap('.ptop button:has-text("Photos")'); await g.tap('button:has-text("Select")'); await g.tap(cell); await g.tap('.cell[aria-label="LUMA_0002.jpg"]'); const n = await st('(s)=>s.selection.size'); await g.tap('.pbatch .pri'); await g.tap('.dlg button[type=submit]'); await l.until(`!!document.querySelector('.padask')`); await sleep(600); assert.equal(n, 2); assert.ok(!existsSync(join(dir, 'LUMA_EXPORT')), 'nothing written yet'); if (shots) await l.shot(join(shots, `pad-ask-${kind}.png`));
         await l.press('.padask button', 'Export'); await l.until(`window.__luma.get().jobs.some((j)=>j.done)`, 40000); const j = await l.state((s) => s.jobs[0].items.map((i) => i.status)); assert.deepEqual(j, ['done', 'done']); await g.waitForSelector('.toast:has-text("2 photographs exported")'); assert.equal(await l.run(`!!document.querySelector('.padask')`), false);
         const own = calls.filter((u) => /^https?:/.test(u) && !u.startsWith(url)); assert.deepEqual(own, [], 'the iPad talks only to the computer'); assert.deepEqual(errors, []); assert.deepEqual(l.errors, []);
-        await l.press('button[aria-label=iPad]'); await l.press('.devs button', 'Remove'); await g.waitForSelector('.pairing'); rmSync(join(dir, 'LUMA_EXPORT'), { recursive: true }); assert.equal(print(dir), before, 'originals untouched'); return `${kind} ${mean.toFixed(2)}/255`;
+        await l.press('button[aria-label="LUMA Remote"]'); await l.press('.devs button', 'Remove'); await g.waitForSelector('.pairing'); rmSync(join(dir, 'LUMA_EXPORT'), { recursive: true }); assert.equal(print(dir), before, 'originals untouched'); return `${kind} ${mean.toFixed(2)}/255`;
       } finally { await b?.close(); await l.close(); }
     };
     const both = await Promise.allSettled([go('webkit'), go('chromium')]), bad = both.filter((r) => r.reason); if (bad.length) throw new Error(bad.map((r) => r.reason.stack).join('\n')); return `colour against the computer: ${both.map((r) => r.value).join(', ')}`;
+  },
+  /** Phones: everything within reach in both orientations, and a look chosen there arrives here. */
+  async phone() {
+    if (!process.env.LUMA_PLAYWRIGHT) return 'skipped, LUMA_PLAYWRIGHT is not set'; const pw = createRequire(import.meta.url)(process.env.LUMA_PLAYWRIGHT);
+    const dir = join(T, 'phone'), data = join(T, 'phone-data'); await makeFolder(dir, 6); const before = print(dir), l = await launch({ data, folder: dir, exe, env: { LUMA_PAD_HOST: '127.0.0.1' } });
+    try {
+      await idle(l); await l.until(`window.__luma.get().presets.length>0&&!window.__luma.get().presetScan`, 60000); await l.press('button[aria-label="LUMA Remote"]'); await l.press('.chk', 'Let paired devices connect'); const seen = [];
+      for (const [kind, w, h] of [['webkit', 393, 852], ['chromium', 360, 740], ['webkit', 852, 393]]) {
+        await l.until(`!!window.__luma.get().pad?.code`); const { urls: [url], code } = await l.state((s) => s.pad), b = await pw[kind].launch(kind === 'chromium' ? { args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] } : {});
+        try {
+          const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...(kind === 'chromium' ? { userAgent: 'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' } : {}) }), g = await c.newPage(); g.setDefaultTimeout(10000);
+          const fits = async (what) => assert.deepEqual(await g.evaluate(() => [...document.querySelectorAll('.ptop button,.pbatch button,aside .seg button,.hold')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1 || r.bottom > innerHeight + 1); }).map((e) => e.textContent || e.getAttribute('aria-label'))), [], `${kind} ${w}: ${what}`);
+          await g.goto(`${url}/?test#${code}`); await g.waitForSelector('.cell'); await g.goto(`${url}/?test`); await g.waitForSelector('.cell img'); await fits('photographs'); await g.tap('button:has-text("Select")'); await g.tap('.cell[aria-label="LUMA_0002.jpg"]'); await fits('selection'); await g.tap('button:has-text("Done")');
+          await g.tap(`.cell[aria-label="LUMA_000${seen.length % 2 + 1}.jpg"]`); await g.waitForSelector('.card canvas[data-ready]').catch(async (e) => { if (shots) await g.screenshot({ path: join(shots, `phone-${kind}-${w}.png`) }); throw e; }); await fits('develop'); const id = await g.evaluate(() => window.__luma.get().active); await g.tap('.card >> nth=1'); await l.until(`!!window.__luma.get().edits.get(${id})?.from`, 8000, 'look on the computer'); await l.run((i) => window.__luma.get().edits.get(i) && true, id); seen.push(await l.state((s) => s.pad.devices.at(-1).name));
+        } finally { await b.close(); }
+      }
+      assert.ok(seen.includes('Android phone'), seen.join()); assert.deepEqual(l.errors, []); assert.equal(print(dir), before, 'originals untouched');
+    } finally { await l.close(); }
   },
   async away() {
     if (!process.env.LUMA_PLAYWRIGHT) return 'skipped, LUMA_PLAYWRIGHT is not set'; const pw = createRequire(import.meta.url)(process.env.LUMA_PLAYWRIGHT), { gas, gasServer } = await import('../gas.mjs');
     const go = async (kind) => {
       const dir = join(T, `away-${kind}`), data = join(T, `away-${kind}-data`); await makeFolder(dir, 6); const before = print(dir); let script; const web = await gasServer(() => script); let l = await launch({ data, folder: dir, exe, env: { LUMA_PAD_HOST: '127.0.0.1', LUMA_AWAY_TEST: '1' } }), b;
       try {
-        await idle(l); await l.until(`window.__luma.get().presets.length>0&&!window.__luma.get().presetScan`, 60000); await l.press('button[aria-label=iPad]'); await l.press('.chk', 'Let paired iPads connect'); await l.until(`!!window.__luma.get().pad?.code`); const { urls: [url], code } = await l.state((s) => s.pad);
+        await idle(l); await l.until(`window.__luma.get().presets.length>0&&!window.__luma.get().presetScan`, 60000); await l.press('button[aria-label="LUMA Remote"]'); await l.press('.chk', 'Let paired devices connect'); await l.until(`!!window.__luma.get().pad?.code`); const { urls: [url], code } = await l.state((s) => s.pad);
         await l.press('.dlg button', 'Set up…'); if (shots) await l.shot(join(shots, `away-setup-${kind}.png`)); const { DatabaseSync } = await import('node:sqlite'), { createHash } = await import('node:crypto'), { readFileSync } = await import('node:fs');
         // the text the button copies, without touching the clipboard of whoever is using this computer
         const key = 'k'.repeat(43); script = gas(readFileSync(join(import.meta.dirname, '../../dist/pad/away.gs'), 'utf8').replace('__KEY__', createHash('sha256').update(key).digest('hex')));

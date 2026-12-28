@@ -1,10 +1,43 @@
-# LUMA: open-source photo editor for color grading, presets and LUTs
+# LUMA: open-source photo editor for desktop, tablet and phone
 
 [Download for Windows](https://github.com/donhkoland/luma/releases/latest) · [donhko.land](https://donhko.land) · [Changelog](CHANGELOG.md)
 
-**Grade a whole shoot. Keep every original.**
+**Your desktop does the work. Your hands are free to roam.**
 
-LUMA is a free desktop workspace for photographers who edit in series. Open a folder, find a look, match it across the set, and export. Everything runs on your computer. There's no account, no upload, and no telemetry.
+![The same mountain lake photo open in LUMA on a computer, a tablet and a phone, all showing the same color look](docs/images/remote.png)
+
+Pick up a tablet or phone, scan a code, and your whole shoot is there. Choose a look on the sofa and watch it land on the big screen. No app to install, no account, no cloud.
+
+LUMA is a free, open-source workspace for photographers who edit in series. Open a folder, find a look, match it across the set, and export at full quality from your computer.
+
+## LUMA Remote: edit from your tablet or phone
+
+**Scan. Touch. Done.**
+
+1. Open a folder in LUMA on your computer and press the **LUMA Remote** button.
+2. Scan the QR code with your tablet or phone, on the same Wi-Fi.
+3. Start editing. Changes appear on both screens as you make them.
+
+| From your hand | On your computer |
+| --- | --- |
+| Browse the open folder and select photos | Originals stay where they are |
+| Try presets and LUTs on the photo itself | Every edit is saved in your library |
+| Adjust light and color, crop, copy and paste | Masks and advanced edits are kept |
+| Ask for an export | You confirm it, and it renders at full quality |
+
+<p align="center"><img src="docs/images/phone.png" width="560" alt="LUMA Remote on a phone: a grid of mountain photographs, and a lake photo with its histogram and light controls"></p>
+
+![LUMA Remote on a tablet: a lake photo with presets on the right and the filmstrip below](docs/images/tablet.png)
+
+**Lose the Wi-Fi? Keep going.** Changes wait on your device and arrive when it reconnects.
+
+**Leaving home? Take the shoot with you.** Download one file with reduced copies and your presets, then edit anywhere, even with the computer off. Only your adjustments travel back, through a script in your own Google account. This part is optional and experimental. [Set it up](USAGE.md#edit-away-from-home).
+
+**Private by design.** Remote is off until you turn it on. It accepts only devices on your local network that you've paired with a one-time code. Your originals never leave the computer. The Wi-Fi connection isn't encrypted, so use a network you trust.
+
+Works in Safari 16 or later on iPad and iPhone, and in Chrome on Android. It's tested in both browser engines at tablet and phone sizes; [reports from real devices](https://github.com/donhkoland/luma/issues) are very welcome.
+
+## The desktop workspace
 
 ![LUMA Develop view: a photograph of a mountain lake with color adjustments on the right and preset previews below](docs/images/develop.png)
 
@@ -17,13 +50,12 @@ LUMA is a free desktop workspace for photographers who edit in series. Open a fo
 - **Crop and correct perspective.** The frame moves over the picture and never leaves empty corners.
 - **Cull quickly.** Star ratings, flags, color labels, filters, and full keyboard control.
 - **Export in batches.** JPEG, PNG, WebP, AVIF, and TIFF up to 16-bit, rendered on the GPU.
-- **Keep going on an iPad.** Pair over your own Wi-Fi and edit in Safari, with nothing to install.
 
 ![LUMA grid view with a folder of mountain landscape photographs](docs/images/grid.png)
 
 ## Install on Windows
 
-1. Download `LUMA-Setup-0.4.0.exe` from the [latest release](https://github.com/donhkoland/luma/releases/latest).
+1. Download `LUMA-Setup-0.5.0.exe` from the [latest release](https://github.com/donhkoland/luma/releases/latest).
 2. Run it. It installs for your user only and doesn't need administrator rights.
 3. The installer isn't code-signed, so Windows SmartScreen may warn you. Compare the SHA-256 checksum in the release notes, or build it from source.
 
@@ -36,13 +68,13 @@ You need 64-bit Windows 10 or later. A macOS build is configured but hasn't been
 3. Press `Ctrl+C`, select more photos, then press `Ctrl+V` to match them.
 4. Press `Ctrl+E` to export. Files go to a `LUMA_EXPORT` folder inside the one you opened.
 
-Double-click a control to reset it. Hold `Shift` while dragging for finer steps. The [usage guide](USAGE.md) covers shortcuts, preset packs, and the iPad.
+Double-click a control to reset it. Hold `Shift` while dragging for finer steps. The [usage guide](USAGE.md) covers shortcuts, preset packs, and LUMA Remote.
 
 ## Your photos stay yours
 
 - LUMA never opens an original for writing. Edits live in a local database.
 - Exports never overwrite a file. If a name is taken, LUMA adds `-2`, `-3`, and so on.
-- The desktop app blocks outside network requests. iPad access and the optional Google Apps Script relay are off until you turn them on.
+- The desktop app blocks outside network requests. LUMA Remote and the optional Google Apps Script relay are off until you turn them on.
 - The relay carries adjustments, ratings, and export requests. It never carries photos, thumbnails, or file names.
 
 ## Know the limits
@@ -57,6 +89,12 @@ Full details: [formats and compatibility](docs/FORMATS.md).
 
 ## Questions
 
+**Can I edit photos on my iPad or phone without an app?**
+Yes. LUMA Remote opens in the browser and works with the photos on your computer.
+
+**Do my photos go to the cloud?**
+No. On your Wi-Fi they travel straight from your computer to your device, as reduced copies.
+
 **Is LUMA a free Lightroom alternative?**
 It covers culling, color, presets, masks, and batch export. It doesn't replace RAW development, healing, or cloud libraries.
 
@@ -67,7 +105,7 @@ Yes, XMP and LRTEMPLATE files load. Each preset shows how much of it LUMA can re
 Yes. CUBE, 3DL, LOOK, MGA, and PNG tables work, with an amount slider.
 
 **Does it work offline?**
-Yes. The only step that needs the internet is the optional iPad setup for working away from home.
+Yes. LUMA Remote needs your local Wi-Fi, not the internet. Only the optional setup for working away from home goes online.
 
 ## Build from source
 

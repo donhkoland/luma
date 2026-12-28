@@ -3,10 +3,10 @@
 ```
 src/engine    Color math. No dependencies; shared by everything else.
 src/presets   Readers for XMP, LRTEMPLATE, CUBE, 3DL and more, with a compatibility report.
-src/main      Desktop process: files, SQLite, thumbnails, export, iPad server.
+src/main      Desktop process: files, SQLite, thumbnails, export, LUMA Remote server.
 src/app       Interface (React). Reaches the computer only through platform.ts.
-src/away      The Google Apps Script relay for the iPad.
-src/shared    Contract between the interface and its host (desktop, web, or iPad).
+src/away      The Google Apps Script relay for LUMA Remote.
+src/shared    Contract between the interface and its host (desktop, web, or remote).
 tests         Engine, presets, service, GPU/CPU parity, and end-to-end runs.
 ```
 
@@ -39,6 +39,6 @@ Order: decode and denoise → dehaze → white balance, exposure, calibration �
 
 ## Privacy
 
-The main process blocks requests that don't belong to the application, and the interface can't connect to other sites. There are two exceptions, both off by default: the local iPad server and the Apps Script relay you deploy yourself.
+The main process blocks requests that don't belong to the application, and the interface can't connect to other sites. There are two exceptions, both off by default: the local LUMA Remote server and the Apps Script relay you deploy yourself.
 
 `src/main/sync.ts` defines a contract for syncing preferences. It has no provider, address, or credentials, and it rejects file paths, images, and binary data.

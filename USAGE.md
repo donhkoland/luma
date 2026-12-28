@@ -26,25 +26,29 @@ Crop and masks aren't copied between photos unless you select them in the copy d
 
 Packs often repeat each look for several cameras and formats. LUMA keeps one version of each look, preferring Canon. To prefer another camera, set the `LUMA_CAMERA` environment variable to `nikon`, `sony`, `fuji`, `leica`, `olympus`, `panasonic`, or `pentax` before starting LUMA.
 
-## Edit on an iPad at home
+## Edit from a tablet or phone at home
 
-1. On the computer, open a folder and press the iPad button in the top bar. Turn on **Let paired iPads connect**.
+1. On the computer, open a folder and press the **LUMA Remote** button in the top bar. Turn on **Let paired devices connect**.
 2. If Windows asks, allow LUMA on private networks.
-3. On the iPad, on the same Wi-Fi, scan the QR code. You need Safari 16 or later.
+3. On the tablet or phone, on the same Wi-Fi, scan the QR code. You can also type the address in the browser and then the code.
 
-LUMA must stay open on the computer. The iPad receives reduced copies, not originals. **The Wi-Fi connection isn't encrypted, so use a network you trust.**
+You can pair up to 8 devices; each one needs its own code. Remove a device from the same window. For one-tap access, add the page to your home screen.
 
-## Edit on an iPad away from home
+LUMA must stay open on the computer. Devices receive reduced copies, not originals. **The Wi-Fi connection isn't encrypted, so use a network you trust.** You need Safari 16 or later, or a current version of Chrome.
 
-Set this up once on the computer: iPad button › **Away from home** › **Set up…**
+**It can't find the computer?** Check that both use the same Wi-Fi and that Windows treats it as a private network.
+
+## Edit away from home
+
+Set this up once on the computer: **LUMA Remote › Away from home › Set up…**
 
 1. Copy the script, open Google Apps Script in your own account, paste, and save.
 2. Choose **Deploy › New deployment › Web app**. Execute as **Me**. Who has access: **Anyone**.
 3. Paste the address ending in `/exec` into LUMA and press **Connect**.
 
-Before you leave, press **Take away…** on the iPad to download a file with reduced copies. Away from home, open the LUMA page and pick that file. You need the internet to open the page and send changes, not to edit. This needs Safari 16.4 or later.
+Before you leave, press **Take away…** on the tablet or phone to download a file with reduced copies. Away from home, open the LUMA page and pick that file. You need the internet to open the page and send changes, not to edit. This needs Safari 16.4 or later, or a current version of Chrome.
 
-"Anyone" lets the iPad reach the script without signing in to Google. Requests need a key that LUMA generates for you, so don't share the key or the setup link. The relay has been tested against a simulated Apps Script; treat it as experimental.
+"Anyone" lets your device reach the script without signing in to Google. Requests need a key that LUMA generates for you, so don't share the key or the setup link. The relay has been tested against a simulated Apps Script; treat it as experimental.
 
 ## Where LUMA keeps things
 

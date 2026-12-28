@@ -18,3 +18,6 @@
 @media (max-width:899px){.pdev{flex-direction:column}.pdev aside{width:auto;height:44%;border-left:0;border-top:1px solid var(--line)}.pdev main{min-height:0}.pad .cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.stars{display:none!important}.pad .link{max-width:150px}}
 .pick{position:relative;display:flex!important;align-items:center}.pick input{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;font-size:16px!important}.pad a.btn{display:inline-flex;align-items:center;align-self:flex-start;text-decoration:none}
 .pad .hbox{pointer-events:none}.pad .hbox button{pointer-events:auto}
+/* phones */
+@media (max-width:599px){.ptop{gap:6px;padding:0 10px}.ptop .btn{padding:0 11px;flex:none}.ptop .ib{width:36px;flex:none}.ptop .pname,.ptop .grow{display:none}.ptop .link{flex:1;max-width:none;min-width:14px}.pbatch{flex-wrap:wrap}.pbatch .grow{display:none}.pbatch b{width:100%}.pbatch .btn{flex:1 1 auto;padding:0 10px}.pad .cards{grid-template-columns:repeat(2,1fr)}.pdev aside{height:50%}}
+@media (max-height:500px) and (orientation:landscape){.ptop{height:48px}.pdev{flex-direction:row}.pdev aside{width:300px;height:auto;border-left:1px solid var(--line);border-top:0}.pdev .film{display:none}.ppick{display:none}.pad .cards{grid-template-columns:repeat(2,1fr)}}

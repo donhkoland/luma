@@ -134,11 +134,11 @@ export class PadServer {
   }
   private async pair(q: IncomingMessage, r: ServerResponse): Promise<void> {
     const b = await this.body(q), now = Date.now(); this.wrong = this.wrong.filter((t) => now - t < 10 * 60_000);
-    if (this.wrong.length >= 20) throw new Refused(429, 'Too many attempts. Open the iPad window on the computer again.');
-    if (!this.code || now > this.code.until) throw new Refused(403, 'Open the iPad window in LUMA on the computer to get a code.');
+    if (this.wrong.length >= 20) throw new Refused(429, 'Too many attempts. Open the LUMA Remote window on the computer again.');
+    if (!this.code || now > this.code.until) throw new Refused(403, 'Open the LUMA Remote window on the computer to get a code.');
     const a = Buffer.from(sha(String(b?.code ?? ''))), c = Buffer.from(sha(this.code.value));
     if (!timingSafeEqual(a, c)) { this.wrong.push(now); if (--this.code.left <= 0) { const w = this.wrong; this.pairing(true); this.wrong = w; this.tell(); } throw new Refused(403, 'That code is not right.'); }
-    const token = randomBytes(32).toString('base64url'), d: Device = { id: randomBytes(6).toString('hex'), name: String(b?.name ?? '').replace(/[^\p{L}\p{N} .,'()_-]/gu, '').trim().slice(0, 40) || 'iPad', hash: sha(token), at: now };
+    const token = randomBytes(32).toString('base64url'), d: Device = { id: randomBytes(6).toString('hex'), name: String(b?.name ?? '').replace(/[^\p{L}\p{N} .,'()_-]/gu, '').trim().slice(0, 40) || 'Device', hash: sha(token), at: now };
     this.store.setPref('pads', [...this.devices, d].slice(-MAX_DEVICES)); this.pairing(true); this.tell();
     r.setHeader('set-cookie', `${COOKIE}=${token}; Path=/; Max-Age=15552000; HttpOnly; SameSite=Strict`); await this.json(q, r, { ok: true });
   }

@@ -2,6 +2,15 @@
 
 LUMA uses semantic versioning.
 
+## 0.5.0
+
+LUMA Remote: the companion now fits phones as well as tablets.
+
+- New phone layouts, upright and sideways, with every control within reach.
+- Android phones and tablets are named in the list of paired devices.
+- The iPad button is now LUMA Remote, with clearer steps to connect.
+- The test suite now covers phones.
+
 ## 0.4.0
 
 First public release, in English.

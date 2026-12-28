@@ -16,7 +16,7 @@ interface Saved { url: string; key: string; on: boolean; since: number; at: numb
 export interface Trip { id: string; at: number; root: string; ids: number[] }
 export interface AwayOptions { service: Service; ui: string; emit: <K extends keyof Events>(k: K, v: Events[K]) => void; changed: () => void; queue: (id: string, device: string, root: string, ids: number[]) => void; fetch?: typeof fetch; /** Tests answer from another address. */ any?: boolean }
 export const SCRIPT_URL = /^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]{20,200}\/exec$/;
-const EVERY = 120_000, MARK = '(iPad away)', EMPTY: Saved = { url: '', key: '', on: false, since: 0, at: 0 };
+const EVERY = 120_000, MARK = '(away)', EMPTY: Saved = { url: '', key: '', on: false, since: 0, at: 0 };
 
 export class Away {
   private o: AwayOptions; private error = ''; private note = ''; private timer: NodeJS.Timeout | null = null; private busy: Promise<void> | null = null; private tried = 0;
@@ -64,11 +64,11 @@ export class Away {
         const m: Partial<Pick<Photo, 'rating' | 'label' | 'flag'>> = {}, n = (k: 'rating' | 'label' | 'flag', lo: number, hi: number) => { const x = v.m?.[k]; if (Number.isInteger(x) && x >= lo && x <= hi) m[k] = x; }; n('rating', 0, 5); n('label', 0, 5); n('flag', -1, 1);
         service.store.setMeta([id], m); if (seen.has(id)) emit('pad:meta', { ids: [id], m });
       } else if (i.k === 'f') { if (service.library.all().some((p) => p.id === i.id)) { service.library.update(i.id, { favorite: !!v.on }); } }
-      else if (i.k === 'x') { const ids = [...new Set((Array.isArray(v.ids) ? v.ids : []).map(Number))].filter((x) => t.set.has(x as number) && service.store.photo(x as number)?.status === 'ok') as number[]; if (ids.length) { this.o.queue(i.id, 'iPad away', t.root, ids); } }
+      else if (i.k === 'x') { const ids = [...new Set((Array.isArray(v.ids) ? v.ids : []).map(Number))].filter((x) => t.set.has(x as number) && service.store.photo(x as number)?.status === 'ok') as number[]; if (ids.length) { this.o.queue(i.id, 'Remote, away', t.root, ids); } }
     }
     for (const [label, g] of groups) await service.saveEdits(g, label);
-    const here = edits.filter((e) => seen.has(e.id)); if (here.length) emit('pad:edits', { edits: Object.fromEntries(here.map((e) => [e.id, e.params])), label: 'iPad away' });
-    if (edits.length || kept) this.note = `${edits.length} photograph${edits.length === 1 ? '' : 's'} updated from the iPad${kept ? `. ${kept} kept as they are here, because they were changed later on this computer` : ''}`;
+    const here = edits.filter((e) => seen.has(e.id)); if (here.length) emit('pad:edits', { edits: Object.fromEntries(here.map((e) => [e.id, e.params])), label: 'Remote, away' });
+    if (edits.length || kept) this.note = `${edits.length} photograph${edits.length === 1 ? '' : 's'} updated from your other device${kept ? `. ${kept} kept as they are here, because they were changed later on this computer` : ''}`;
   }
 
   /** One file with reduced copies, made while it is being downloaded. Originals are only read. */

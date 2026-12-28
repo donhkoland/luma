@@ -1,8 +1,8 @@
 {
   "name": "luma",
   "productName": "LUMA",
-  "version": "0.4.0",
-  "description": "Free, open-source photo editor and color grading workspace. Local-first: no uploads, no account, originals never modified.",
+  "version": "0.5.0",
+  "description": "Free, open-source photo editor for desktop, tablet and phone. Local-first: no uploads, no account, originals never modified.",
   "author": {
     "name": "donhkoland",
     "url": "https://donhko.land"
@@ -123,6 +123,8 @@
     "webgl2",
     "electron",
     "local-first",
+    "ipad",
+    "mobile",
     "photography"
   ]
 }

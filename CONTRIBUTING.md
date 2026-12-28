@@ -12,8 +12,8 @@ npm run test:e2e
 python scripts/audit_public.py
 ```
 
-Tests draw their own photos and use temporary folders. The iPad checks need Playwright: set `LUMA_PLAYWRIGHT` to its `playwright-core` folder, or they're skipped.
+Tests draw their own photos and use temporary folders. The LUMA Remote checks need Playwright: set `LUMA_PLAYWRIGHT` to its `playwright-core` folder, or they're skipped.
 
 Two rules matter most: **never write to an original**, and **never send a photo anywhere**. Please don't add tracking, accounts, or promotional text to exported work.
 
-Good places to help: macOS testing, real iPad feedback, HEIC support, and preset compatibility.
+Good places to help: macOS testing, LUMA Remote on real tablets and phones, HEIC support, and preset compatibility.

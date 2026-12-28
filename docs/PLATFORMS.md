@@ -4,7 +4,7 @@
 | --- | --- |
 | Windows 10 or later, x64 | Supported and tested |
 | macOS, Apple silicon and Intel | Configured, **not tested**. Build it on a Mac with `npm ci` and `npm run dist:mac` |
-| iPad, paired with the desktop app | Tested in WebKit and Chromium engines; more feedback from real devices is welcome |
+| LUMA Remote on iPad, iPhone, and Android | Tested in WebKit and Chromium engines at tablet and phone sizes; more feedback from real devices is welcome |
 | Web app | Tested in Chromium; real phones and tablets still need testing |
 | Linux | Not configured |
 

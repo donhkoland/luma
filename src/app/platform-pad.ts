@@ -16,10 +16,10 @@ const client = Math.random().toString(36).slice(2) + Date.now().toString(36);
 class Gone extends Error {}
 const ask = async (path: string, init?: RequestInit): Promise<Response> => {
   let r: Response; try { r = await fetch(path, { ...init, signal: init?.signal ?? AbortSignal.timeout(20_000) }); } catch (e) { if ((e as Error).name === 'AbortError') throw e; throw new Gone('The computer is not answering'); }
-  if (r.status === 401) { setLink({ state: 'pair' }); throw new Error('This iPad is not paired'); } if (!r.ok) throw new Error((await r.text()) || 'The computer could not answer'); return r;
+  if (r.status === 401) { setLink({ state: 'pair' }); throw new Error('This device is not paired'); } if (!r.ok) throw new Error((await r.text()) || 'The computer could not answer'); return r;
 };
 const post = async (path: string, v: unknown) => (await ask(path, { method: 'POST', headers: { 'content-type': 'application/json', 'x-client': client }, body: JSON.stringify(v) })).json();
-export const pair = async (code: string): Promise<void> => { await post('/api/pair', { code, name: /iPhone/.test(navigator.userAgent) ? 'iPhone' : 'iPad' }); };
+export const pair = async (code: string): Promise<void> => { await post('/api/pair', { code, name: /iPhone/.test(navigator.userAgent) ? 'iPhone' : /Android/.test(navigator.userAgent) ? (/Mobile/.test(navigator.userAgent) ? 'Android phone' : 'Android tablet') : 'iPad' }); };
 
 // ---- edits: kept here until the computer says it has them ----
 const BOX = 'luma-unsent'; type Item = { params: Params | null; label: string };
