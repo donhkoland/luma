@@ -1,0 +1,14 @@
+node_modules/
+/dist/
+/release/
+artifacts/
+/presets/
+.env
+.env.*
+*.log
+*.db
+*.sqlite*
+*.lumatake
+*.lnk
+.DS_Store
+Thumbs.db
